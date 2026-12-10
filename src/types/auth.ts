@@ -9,3 +9,7 @@ export const SigninSchema = z.object({
     username: z.string(),
     password: z.string()
 })
+
+export const OnrampSchema = z.object({
+    amount : z.number().int().positive()
+})

@@ -4,6 +4,10 @@ import authRouter from "./routes/auth";
 
 const app = express();
 app.use(express.json());
+app.use((req, res, next) => {
+  console.log(req.method, req.url);
+  next();
+});
 app.use(authRouter);   // mounted at the root, so /signup and /signin stay the same
 
 async function main() {
